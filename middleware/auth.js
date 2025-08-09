@@ -12,11 +12,13 @@ export function validateToken(req, res, next) {
     const secret = process.env.JWT_SECRET;
     const decoded = jwt.verify(token, secret);
 
-    // Store user info in request for later use
+    // Store full payload
     req.user = decoded;
+    // Store just the userId for convenience (adjust key if payload uses 'id')
+    req.userId = decoded.id || decoded.userId;
 
     next();
   } catch (err) {
-    return res.status(403).json({ error: "Invalid or expired token." });
+    return res.status(403).json({ error: "Invalid or expired token.", err: err.message });
   }
 }

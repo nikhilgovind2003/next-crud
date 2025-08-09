@@ -1,9 +1,17 @@
-export const defineTaskModel = (sequelize, DataTypes) => {
+export default  (sequelize, DataTypes) => {
   const Task = sequelize.define('Task', {
     id: {
       type: DataTypes.INTEGER,
       primaryKey: true,
       autoIncrement: true
+    },
+    userId: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: {
+        model: 'users',
+        key: 'id'
+      }
     },
     title: {
       type: DataTypes.STRING,
@@ -21,7 +29,7 @@ export const defineTaskModel = (sequelize, DataTypes) => {
   Task.associate = (models) => {
     Task.belongsTo(models.User, {
       foreignKey: 'userId',
-      as: 'user'
+      as: 'User'
     });
   };
 

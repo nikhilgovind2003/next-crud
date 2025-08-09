@@ -2,7 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import dotenv from 'dotenv';
-import { models } from './models/index.js';
+import { models, sequelize } from './models/index.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { logger } from './utils/logger.js';
 import apiRoutes from "./routes/index.js";
@@ -24,16 +24,19 @@ app.use((req, res, next) => {
   next();
 });
 
+
+
+// await models.User.drop();
+
 app.use(errorHandler);
 app.use("/api", apiRoutes);
 
-
 (async () => {
   try {
-    await models.sequelize.authenticate();
+    await sequelize.authenticate();
     logger.info('✅ DB connection successful');
 
-    await models.sequelize.sync({ alter: true });
+    await sequelize.sync({ alter: true });
     logger.info('📦 Models synced');
   } catch (err) {
     logger.error('❌ DB connection failed: ' + err.message);
